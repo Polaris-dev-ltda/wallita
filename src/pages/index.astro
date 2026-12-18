@@ -460,10 +460,10 @@ Valeu!
     </Window>
 
     <!-- Janela: Stuff -->
-    <Window id="win-folder4" title="Stuff" width={300} height={200} x={350} y={180}>
-      <div class="content-center">
-        <p>Coisas aleatorias</p>
-        <p style="font-size: 8px; margin-top: 8px; color: #666;">Em construcao...</p>
+    <Window id="win-folder4" title="Stuff" width={340} height={600} x={350} y={40}>
+      <div class="stuff-window-content">
+        <p class="stuff-title">como soar igual a wallita.mp4</p>
+        <video id="stuffVideo" class="stuff-video" src="/videos/como_faz_o_som.mp4" controls playsinline preload="metadata"></video>
       </div>
     </Window>
  
@@ -685,6 +685,10 @@ Valeu!
 </Layout>
 
 <style>
+  /* Janela Stuff: vídeo "como soar igual à wallita" (em pé, 9:16) */
+  .stuff-window-content { display: flex; flex-direction: column; height: 100%; gap: 6px; }
+  .stuff-title { font-size: 9px; text-align: center; }
+  .stuff-video { flex: 1; width: 100%; min-height: 0; background: #000; object-fit: contain; }
   /* Janela do jogo wallita brawl */
   .brawl-window-content { display: flex; flex-direction: column; height: 100%; gap: 6px; }
   .brawl-frame { flex: 1; width: 100%; border: 0; background: #000; }
@@ -3033,6 +3037,14 @@ para nao perder nenhum show!
   if (calendarIcon) {
     calendarIcon.addEventListener('click', () => setTimeout(loadAgenda, 100));
     calendarIcon.addEventListener('dblclick', () => setTimeout(loadAgenda, 100));
+  }
+
+  // Vídeo da pasta Stuff para de tocar quando a janela fecha ou minimiza
+  const stuffWindow = document.getElementById('win-folder4');
+  const stuffVideo = document.getElementById('stuffVideo') as HTMLVideoElement | null;
+  if (stuffWindow && stuffVideo) {
+    new MutationObserver(() => { if (stuffWindow.style.display === 'none') stuffVideo.pause(); })
+      .observe(stuffWindow, { attributes: true, attributeFilter: ['style'] });
   }
 
   // ========== JOGO WALLITA BRAWL ==========
