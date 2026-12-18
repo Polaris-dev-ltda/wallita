@@ -201,6 +201,25 @@ const icons = {
     <rect x="22" y="18" width="2" height="8" fill="#333"/>
     <rect x="22" y="32" width="4" height="4" fill="#0d0d0d"/>
   </svg>`,
+  game: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+    <!-- Controle de videogame pixel -->
+    <rect x="6" y="14" width="36" height="20" fill="#1a1a1a"/>
+    <rect x="4" y="18" width="40" height="14" fill="#1a1a1a"/>
+    <rect x="8" y="16" width="32" height="16" fill="#6bb90e"/>
+    <rect x="6" y="20" width="36" height="10" fill="#6bb90e"/>
+    <rect x="8" y="16" width="32" height="2" fill="#8ed922"/>
+    <rect x="6" y="32" width="10" height="6" fill="#1a1a1a"/>
+    <rect x="32" y="32" width="10" height="6" fill="#1a1a1a"/>
+    <rect x="8" y="30" width="6" height="6" fill="#4a8c0a"/>
+    <rect x="34" y="30" width="6" height="6" fill="#4a8c0a"/>
+    <!-- Direcional -->
+    <rect x="13" y="19" width="4" height="12" fill="#1a1a1a"/>
+    <rect x="9" y="23" width="12" height="4" fill="#1a1a1a"/>
+    <!-- Botões -->
+    <rect x="31" y="19" width="5" height="5" fill="#ff3399"/>
+    <rect x="36" y="24" width="5" height="5" fill="#ffcc00"/>
+    <rect x="21" y="24" width="6" height="2" fill="#1a1a1a"/>
+  </svg>`,
   photo: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
     <!-- Moldura externa colorida -->
     <rect x="2" y="6" width="44" height="36" fill="#0066cc"/>
@@ -253,6 +272,7 @@ const photos = [
     <DesktopIcon id="win-folder4" label="Stuff" icon={icons.folder} x={480} y={280} />
     <DesktopIcon id="win-tabs" label="Tabs" icon={icons.folder} x={150} y={280} />
     <DesktopIcon id="win-merch" label="Merch" icon={icons.folder} x={750} y={280} />
+    <DesktopIcon id="win-brawl" label="wallita brawl.exe" icon={icons.game} x={900} y={140} />
 
     <!-- Janela: Lixeira (Spotify) -->
     <Window id="win-trash" title="Lixeira - Spotify" width={450} height={350} x={150} y={80}>
@@ -498,6 +518,14 @@ Valeu!
   </div>
 </Window>
 
+    <!-- Janela: jogo wallita brawl (o jogo fica em public/brawl/index.html) -->
+    <Window id="win-brawl" title="wallita brawl.exe" width={820} height={530} x={260} y={60}>
+      <div class="brawl-window-content">
+        <iframe id="brawlFrame" class="brawl-frame" title="wallita brawl" allow="autoplay; fullscreen"></iframe>
+        <a href="/brawl/" target="_blank" class="brawl-fullscreen">ABRIR EM TELA CHEIA</a>
+      </div>
+    </Window>
+
     <!-- POPUPS DE VÍRUS - posições espalhadas, arrastáveis -->
     <div class="popup-container" id="popupContainer">
       <!-- Popup 1 - MÃES SOLTEIRAS -->
@@ -653,6 +681,11 @@ Valeu!
 </Layout>
 
 <style>
+  /* Janela do jogo wallita brawl */
+  .brawl-window-content { display: flex; flex-direction: column; height: 100%; gap: 6px; }
+  .brawl-frame { flex: 1; width: 100%; border: 0; background: #000; }
+  .brawl-fullscreen { align-self: center; padding: 4px 12px; background: #6bb90e; color: #000; font-weight: bold; text-decoration: none; font-size: 10px; }
+
   .desktop {
     width: 100vw;
     height: calc(100vh - 40px);
@@ -2992,6 +3025,22 @@ para nao perder nenhum show!
   if (calendarIcon) {
     calendarIcon.addEventListener('click', () => setTimeout(loadAgenda, 100));
     calendarIcon.addEventListener('dblclick', () => setTimeout(loadAgenda, 100));
+  }
+
+  // ========== JOGO WALLITA BRAWL ==========
+  // O iframe só carrega quando a janela abre (o jogo é pesado) e é descarregado ao fechar, para parar o som.
+  const brawlWindow = document.getElementById('win-brawl');
+  const brawlFrame = document.getElementById('brawlFrame') as HTMLIFrameElement | null;
+  if (brawlWindow && brawlFrame) {
+    new MutationObserver(() => {
+      if (brawlWindow.style.display !== 'none' && !brawlFrame.getAttribute('src')) brawlFrame.setAttribute('src', '/brawl/');
+    }).observe(brawlWindow, { attributes: true, attributeFilter: ['style'] });
+    brawlWindow.querySelector('[data-close]')?.addEventListener('click', () => brawlFrame.removeAttribute('src'));
+  }
+  // No celular o jogo abre direto em tela cheia
+  const brawlIcon = document.querySelector('[data-window-id="win-brawl"]');
+  if (brawlIcon && window.innerWidth <= 768) {
+    brawlIcon.addEventListener('click', () => { closeWindow('win-brawl'); window.location.href = '/brawl/'; });
   }
 
   // ========== SISTEMA DE DESENHO ==========
