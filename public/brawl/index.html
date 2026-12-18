@@ -2960,7 +2960,8 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
   let roomNS = null, sala = null, online = null, salaTimer = null;
   let salaPasso = 1500;
   // no site: sala própria pela função /api/sala (Vercel + Upstash). Mesma interface: join(nome) -> { emit, on, leave }.
-  const API_SALA = '/api/sala';
+  // a sala fica no projeto wallita-swart (conta do Davi, com o Upstash); o site oficial chama ela de fora
+  const API_SALA = /^(localhost|127\.)/.test(location.hostname) ? '/api/sala' : 'https://wallita-swart.vercel.app/api/sala';
   const salaHttp = {
     async join(nome) {
       const eu = Math.random().toString(36).slice(2, 12), ouv = {}; let depois = 0, vivo = true;
