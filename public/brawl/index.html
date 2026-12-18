@@ -8,7 +8,6 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 #carregando{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#6BB90E;font:20px monospace;letter-spacing:2px}
 #gire{display:none;position:fixed;inset:0;background:#000;color:#B2EC60;font:18px monospace;align-items:center;justify-content:center;text-align:center;padding:20px;z-index:9}
 #codigo{display:none;position:fixed;background:#050706;color:#FFE45C;border:4px solid #6BB90E;text-align:center;font-family:monospace;letter-spacing:.3em;text-transform:uppercase;outline:none;box-sizing:border-box;padding:0}
-@media (orientation:portrait) and (max-width:820px){#gire{display:flex}}
 </style></head><body>
 <div id="carregando">AFINANDO OS INSTRUMENTOS...</div>
 <div id="gire">GIRE O CELULAR PARA COMEÇAR A PANCADARIA ↻</div>
@@ -1583,31 +1582,31 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
   // ---------------- personagens ----------------
   // hp, atk, def, vel. poder: o que acontece quando gasta a barra. passiva: regra fixa.
   const FICHAS = {
-    augusto: { nome: 'AUGUSTO', time: 'w', papel: 'GOBLIN DO GUTURAL', hp: 300, atk: 31, def: 12, vel: 9,
+    augusto: { nome: 'AUGUSTO', time: 'w', papel: 'GOBLIN DO GUTURAL', hp: 270, atk: 28, def: 14, vel: 9,
       poder: 'DARKEEEEEEEEEN', desc: 'RAIO DE GUTURAL EM TODO MUNDO. PODE ATORDOAR',
       passiva: 'PULMÃO DE AÇO: GANHA MAIS PODER QUANDO APANHA' },
     davi: { nome: 'DAVI', time: 'w', papel: 'BARDO DA DISTORÇÃO', hp: 255, atk: 38, def: 8, vel: 12,
       poder: 'GRITINHO DA MOTOSSERRA', desc: 'DANO ABSURDO NO ALVO E O RAIO PEGA O RESTO DOS INIMIGOS',
-      passiva: 'SOLO QUE NINGUÉM PEDIU: MAIS CHANCE DE CRÍTICO' },
+      passiva: 'HARMÔNICO ARTIFICIAL A TODO MOMENTO: MAIS CHANCE DE CRÍTICO' },
     raphael: { nome: 'RAPHA', time: 'w', papel: 'MONGE DO BLAST', hp: 250, atk: 28, def: 10, vel: 16,
       poder: 'TA DHR O BLST PZD?', desc: '3 RAIOS DO CÉU EM CADA UM. PODE ATORDOAR',
       passiva: 'CONTRATEMPO: ÀS VEZES BATE DUAS VEZES' },
-    baixista: { nome: 'BAIXISTA', time: 'w', papel: 'IDENTIDADE SECRETA', hp: 380, atk: 21, def: 22, vel: 7,
+    baixista: { nome: 'BAIXISTA', time: 'w', papel: 'IDENTIDADE SECRETA', hp: 345, atk: 18, def: 25, vel: 7,
       poder: 'GRAVE QUE NINGUÉM OUVE', desc: 'PROVOCA OS INIMIGOS E BLINDA O TIME POR 2 TURNOS',
       passiva: 'SACO NA CABEÇA: ÀS VEZES NINGUÉM ACHA ELE (ESQUIVA)' },
-    leandra: { nome: 'LEANDRA', time: 'r', papel: 'VOCALISTA DIVÔNICA', hp: 230, atk: 27, def: 9, vel: 11,
+    leandra: { nome: 'LEANDRA', time: 'r', papel: 'VOCALISTA DIVÔNICA', hp: 240, atk: 26, def: 11, vel: 11,
       poder: 'TA TUDO CERTO OU...', desc: 'ACERTA TODO MUNDO E DEIXA DESAFINADO (MENOS ATAQUE)',
       passiva: 'PERGUNTA RETÓRICA: DESAFINADO DURA MAIS' },
-    murilo: { nome: 'MURILO', time: 'r', papel: 'SOLISTA AMANTEGADO', hp: 220, atk: 33, def: 8, vel: 10,
+    murilo: { nome: 'MURILO', time: 'r', papel: 'SOLISTA AMANTEGADO', hp: 230, atk: 30, def: 10, vel: 10,
       poder: 'AMANTEGUE A MINHA VIDA', desc: 'ORBE QUE ESTOURA NO ALVO (FICA SURDO) E PEGA O RESTO',
       passiva: 'DEDO NERVOSO: O ATAQUE BÁSICO TIRA PODER DO ALVO' },
-    marco: { nome: 'MARCO', time: 'r', papel: 'BATERA LUSTROSO', hp: 240, atk: 26, def: 10, vel: 14,
+    marco: { nome: 'MARCO', time: 'r', papel: 'BATERA LUSTROSO', hp: 250, atk: 26, def: 12, vel: 14,
       poder: 'TUTS TATS GOTOSO', desc: '3 RAIOS DO CÉU EM CADA UM. PODE ATORDOAR',
       passiva: 'METRÔNOMO HUMANO: TIMING PERFEITO DÁ MAIS DANO' },
-    andre: { nome: 'ANDRÉ', time: 'r', papel: 'GRAVÃO DO TREMITOCA', hp: 320, atk: 22, def: 20, vel: 6,
+    andre: { nome: 'ANDRÉ', time: 'r', papel: 'GRAVÃO DO TREMITOCA', hp: 300, atk: 19, def: 16, vel: 6,
       poder: 'A QUINTA CORDA', desc: 'RAIO PESADO NUM ALVO: ATORDOA COM CERTEZA E PROVOCA',
       passiva: 'TOUCA VERMELHA: DEFENDER TAMBÉM PROTEGE UM AMIGO' },
-    gustavo: { nome: 'GUSTAVO', time: 'r', papel: 'ESTAGIÁRIO (LOIRINHO, BONITINHO)', hp: 210, atk: 21, def: 8, vel: 8,
+    gustavo: { nome: 'GUSTAVO', time: 'r', papel: 'ESTAGIÁRIO (LOIRINHO, BONITINHO)', hp: 300, atk: 16, def: 5, vel: 8,
       poder: 'PRESET DE IGREJA', desc: 'CURA O TIME TODO E TIRA OS STATUS RUINS',
       passiva: 'TECLADO NA FRENTE: TOMA MENOS DANO' },
   };
@@ -1627,7 +1626,7 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
   const BOLSA = { energetico: 2, palheta: 1, cabo: 1, cigarro: 1 };
 
   // ajuste fino global (simulação usa isso)
-  const AJ = { w_hp: 0.81, w_atk: 5.45, r_hp: 0.84, r_atk: 5.2 };
+  const AJ = { w_hp: 0.81, w_atk: 5.7, r_hp: 0.84, r_atk: 5.3 };
 
   // carga do especial: dar dano (ataque básico que acerta, por timing) e tomar dano (pontos por 100% da vida perdida)
   const PWR = { da: [20, 25, 35], toma: 140 };
@@ -2059,19 +2058,27 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
   const A_TIME = {}; for (const t of ['w', 'r']) for (const id of M.ORDEM[t]) A_TIME[id] = t;
 
   // ---------------- áudio ----------------
+  // volume da música (knob no menu): 0..1, 0.5 = volume original
+  let volMus = 0.5; try { const v = parseFloat(localStorage.getItem('wb_vol')); if (v >= 0 && v <= 1) volMus = v; } catch (e) {}
+  function volFator() { return volMus * 2; }
+  function setVol(v) {
+    volMus = Math.max(0, Math.min(1, Math.round(v * 20) / 20)); try { localStorage.setItem('wb_vol', volMus); } catch (e) {}
+    if (AC) { const t = AC.currentTime; if (menuGain) menuGain.gain.setTargetAtTime(0.34 * volFator(), t, 0.03); if (musGain && !vozAtual) musGain.gain.setTargetAtTime(0.16 * volFator(), t, 0.03); }
+  }
+  let knob = null, knobArr = null;
   let AC = null, master = null, musGain = null, fxGain = null; const BUF = {}; const DUR = {};
   function iniciaAudio() {
     if (AC) { if (AC.state === 'suspended') AC.resume(); return; }
     try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
     master = AC.createGain(); master.gain.value = somLigado ? 0.9 : 0; master.connect(AC.destination);
-    musGain = AC.createGain(); musGain.gain.value = 0.16; musGain.connect(master);
+    musGain = AC.createGain(); musGain.gain.value = 0.16 * volFator(); musGain.connect(master);
     fxGain = AC.createGain(); fxGain.gain.value = 0.5; fxGain.connect(master);
     for (const id in A.sons) {
       const b64 = A.sons[id].split(',')[1]; const bin = atob(b64); const u8 = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
       AC.decodeAudioData(u8.buffer).then(b => { BUF[id] = b; DUR[id] = b.duration; }).catch(() => {});
     }
-    menuGain = AC.createGain(); menuGain.gain.value = 0.34; menuGain.connect(master);
+    menuGain = AC.createGain(); menuGain.gain.value = 0.34 * volFator(); menuGain.connect(master);
     carregaMusicas(); setInterval(agendaChip, 100);
   }
   function osc(tipo, f0, f1, dur, vol = 0.3, quando = 0, dest = null) {
@@ -2121,7 +2128,7 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
     const s = AC.createBufferSource(); s.buffer = BUF[id]; const g = AC.createGain(); const t0 = AC.currentTime; g.gain.setValueAtTime(0.9, t0); s.connect(g); g.connect(master); s.start();
     if (BUF[id].duration > VOZ_MAX) { g.gain.setValueAtTime(0.9, t0 + VOZ_MAX - 0.3); g.gain.linearRampToValueAtTime(0, t0 + VOZ_MAX + 0.1); s.stop(t0 + VOZ_MAX + 0.15); }
     vozAtual = s; musGain.gain.setTargetAtTime(0.0, AC.currentTime, 0.05);
-    s.onended = () => { if (vozAtual === s) { vozAtual = null; musGain.gain.setTargetAtTime(0.16, AC.currentTime, 0.3); } };
+    s.onended = () => { if (vozAtual === s) { vozAtual = null; musGain.gain.setTargetAtTime(0.16 * volFator(), AC.currentTime, 0.3); } };
     return Math.min(VOZ_MAX, BUF[id].duration);
   }
   function paraVoz() { if (vozAtual) { try { vozAtual.stop(); } catch (e) {} } }
@@ -2444,7 +2451,7 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
   let flashTela = 0;
 
   function desenha() {
-    caixasClique = [];
+    caixasClique = []; knobArr = null;
     ctx.imageSmoothingEnabled = false;
     const ox = tremor > 0 ? (((tick * 7) % 3) - 1) * S * 2 : 0, oy = tremor > 0 ? (((tick * 5) % 3) - 1) * S : 0;
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
@@ -2951,7 +2958,29 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 
   // ---------------- online (sala) ----------------
   let roomNS = null, sala = null, online = null, salaTimer = null;
+  let salaPasso = 1500;
+  // no site: sala própria pela função /api/sala (Vercel + Upstash). Mesma interface: join(nome) -> { emit, on, leave }.
+  const API_SALA = '/api/sala';
+  const salaHttp = {
+    async join(nome) {
+      const eu = Math.random().toString(36).slice(2, 12), ouv = {}; let depois = 0, vivo = true;
+      const pega = async () => { const r = await fetch(API_SALA + '?sala=' + encodeURIComponent(nome) + '&depois=' + depois, { cache: 'no-store' }); if (!r.ok) throw new Error('sala ' + r.status); return (await r.json()).msgs || []; };
+      for (const m of await pega()) depois = Math.max(depois, m.n); // ignora o que já estava lá
+      const ciclo = async () => {
+        if (!vivo) return;
+        try { for (const m of await pega()) { depois = Math.max(depois, m.n); const cb = ouv[m.t]; if (cb) try { cb({ data: m.d, sameTab: m.de === eu }); } catch (e) {} } } catch (e) {}
+        if (vivo) setTimeout(ciclo, document.hidden ? 2500 : 800);
+      };
+      setTimeout(ciclo, 300);
+      return {
+        emit: (t, d) => fetch(API_SALA, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sala: nome, de: eu, topico: t, dados: d }) }).then(r => { if (!r.ok) throw new Error('sala ' + r.status); }),
+        on: (t, cb) => { ouv[t] = cb; },
+        leave: async () => { vivo = false; },
+      };
+    },
+  };
   if (window.claude && window.claude.use) window.claude.use('room').then(r => { roomNS = r; }).catch(() => {});
+  else if (/^https?:$/.test(location.protocol)) fetch(API_SALA + '?sala=teste', { cache: 'no-store' }).then(r => { if (r.ok && !roomNS) { roomNS = salaHttp; salaPasso = 2500; } }).catch(() => {});
   function enviaMov(m) { online.meus.push(m); emiteMovs(); }
   function emiteMovs() { if (sala && online) sala.emit('mov', { itens: online.meus.slice(-10) }).catch(() => {}); }
   function recebeMov(m) { if (m.sameTab || !online || !m.data || !Array.isArray(m.data.itens)) return; for (const it of m.data.itens) if (it && typeof it.k === 'number' && !online.recebidos[it.k]) online.recebidos[it.k] = limpaMov(it); }
@@ -2959,7 +2988,7 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
   function codigoNovo() { const L = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 4; i++) s += L[(Math.random() * L.length) | 0]; return s; }
   async function saiSala() { clearInterval(salaTimer); salaTimer = null; const s = sala; sala = null; online = null; esperandoRemoto = false; if (s) try { await s.leave(); } catch (e) {} }
   async function criarSala(time) {
-    if (!roomNS) { avisoTit = 'SALA ONLINE INDISPONÍVEL AQUI (ABRA PELO CLAUDE, LOGADO)'; return; }
+    if (!roomNS) { avisoTit = 'SALA ONLINE INDISPONÍVEL AQUI'; return; }
     const code = codigoNovo();
     try { sala = await roomNS.join('wb-' + code.toLowerCase()); } catch (e) { avisoTit = 'NÃO CONSEGUI ABRIR A SALA'; return; }
     online = { code, host: true, eu: time, seed: (Math.random() * 1e9) | 0, recebidos: {}, meus: [], k: 0, iniciou: false };
@@ -2967,10 +2996,10 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
     sala.on('mov', recebeMov);
     sala.on('oi', m => { if (!m.sameTab && online && !online.iniciou) sala.emit('comeca', { seed: online.seed, hostTime: online.eu, mapa }).catch(() => {}); });
     sala.on('pronto', m => { if (m.sameTab || !online || online.iniciou) return; online.iniciou = true; comecaOnline(); });
-    salaTimer = setInterval(() => { if (!online) return; if (!online.iniciou) sala.emit('comeca', { seed: online.seed, hostTime: online.eu, mapa }).catch(() => {}); else emiteMovs(); }, 1500);
+    salaTimer = setInterval(() => { if (!online) return; if (!online.iniciou) sala.emit('comeca', { seed: online.seed, hostTime: online.eu, mapa }).catch(() => {}); else emiteMovs(); }, salaPasso);
   }
   async function entrarSala(code) {
-    if (!roomNS) { avisoTit = 'SALA ONLINE INDISPONÍVEL AQUI (ABRA PELO CLAUDE, LOGADO)'; return; }
+    if (!roomNS) { avisoTit = 'SALA ONLINE INDISPONÍVEL AQUI'; return; }
     code = (code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
     if (code.length !== 4) { avisoTit = 'O CÓDIGO TEM 4 LETRAS'; return; }
     try { sala = await roomNS.join('wb-' + code.toLowerCase()); } catch (e) { avisoTit = 'NÃO CONSEGUI ENTRAR NA SALA'; return; }
@@ -2984,7 +3013,7 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
       online.seed = d.seed; online.eu = d.hostTime === 'w' ? 'r' : 'w'; online.iniciou = true; if (IDS_MAPA.includes(d.mapa)) mapa = d.mapa;
       sala.emit('pronto', {}).catch(() => {}); comecaOnline();
     });
-    salaTimer = setInterval(() => { if (!online) return; if (!online.iniciou) sala.emit('oi', {}).catch(() => {}); else emiteMovs(); }, 1500);
+    salaTimer = setInterval(() => { if (!online) return; if (!online.iniciou) sala.emit('oi', {}).catch(() => {}); else emiteMovs(); }, salaPasso);
     sala.emit('oi', {}).catch(() => {});
   }
   function comecaOnline() { mostraInput(false); controle = { w: online.eu === 'w' ? 'humano' : 'remoto', r: online.eu === 'r' ? 'humano' : 'remoto' }; if (!rodando) partida(); }
@@ -3000,7 +3029,8 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
   function menuTitulo() {
     if (telaAt === 'inicio') return [['JOGAR', () => { telaAt = 'jogar'; }], ['FICHAS DOS LUTADORES', () => { modo = 'fichas'; }], ['COMO JOGAR', () => { modo = 'ajuda'; }]];
     if (telaAt === 'jogar') return [['CONTRA A CPU', () => { modoJogo = 'cpu'; telaAt = 'time'; }], ['MULTIPLAYER', () => { telaAt = 'multi'; }], ['SÓ ASSISTIR (CPU x CPU)', () => { modoJogo = 'assistir'; mapa = mapaAleatorio(); comeca('w'); }], ['VOLTAR', () => { telaAt = 'inicio'; }]];
-    if (telaAt === 'multi') return [['LOCAL (MESMO PC OU CELULAR)', () => { modoJogo = 'local'; telaAt = 'time'; }], ['ONLINE: CRIAR SALA', () => { modoJogo = 'criar'; telaAt = 'time'; }], ['ONLINE: ENTRAR NUMA SALA', () => { telaAt = 'entrar'; mostraInput(true); }], ['VOLTAR', () => { telaAt = 'jogar'; }]];
+    // online só aparece onde existe sala (Claude ou /api/sala do site). sem servidor, some sem aviso.
+    if (telaAt === 'multi') return [['LOCAL (MESMO PC OU CELULAR)', () => { modoJogo = 'local'; telaAt = 'time'; }], ...(roomNS ? [['ONLINE: CRIAR SALA', () => { modoJogo = 'criar'; telaAt = 'time'; }], ['ONLINE: ENTRAR NUMA SALA', () => { telaAt = 'entrar'; mostraInput(true); }]] : []), ['VOLTAR', () => { telaAt = 'jogar'; }]];
     if (telaAt === 'entrar') return [['ENTRAR', () => entrarSala(inputCodigo().value)], ['VOLTAR', () => { mostraInput(false); telaAt = 'multi'; }]];
     if (telaAt === 'aguardando') return [['CANCELAR', () => { saiSala(); telaAt = 'multi'; }]];
     return [];
@@ -3031,15 +3061,34 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
     });
     if (avisoTit) txt(ctx, W / 2, y0 + items.length * 64 + 16, avisoTit, '#ff6060', 2, { al: 'c' });
     if (telaAt === 'inicio') txt(ctx, W / 2, H - 50, 'nenhum músico foi ferido. alguns foram desafinados.', 'rgba(230,232,220,0.6)', 2, { al: 'c', min: true });
-    txt(ctx, 30, H - 50, 'PROTÓTIPO V4', 'rgba(230,232,220,0.4)', 2);
     if (MUS.length) {
-      const m = MUS[musIdx]; const s = '♪ ' + m.nome + ' · '; const bw2 = largura(s, 2) + largura(m.banda, 2, true) + 40, mx = 30, my = H - 150;
+      const m = MUS[musIdx]; const s = '♪ ' + m.nome + ' · '; const bw2 = largura(s, 2) + largura(m.banda, 2, true) + 40, mx = 30, my = H - 200;
       txt(ctx, mx, my, s, VERDE_CLARO, 2); txt(ctx, mx + largura(s, 2) + 6, my, m.banda, VERDE_CLARO, 2, { min: true });
       caixa(ctx, mx, my + 26, 260, 44, VERDE, 'rgba(5,7,6,0.85)', U); txt(ctx, mx + 130, my + 38, 'PRÓXIMA MÚSICA >', OFF, 2, { al: 'c' });
       zona(mx, my - 6, Math.max(bw2, 260), 80, () => { SFX.move(); proximaMusica(); });
+      desenhaKnob(mx, my + 84);
     }
     const bx = W - 130, by = H - 52; txt(ctx, bx, by + 4, somLigado ? 'SOM: ON' : 'SOM: OFF', OFF, 2); zona(bx - 10, by - 6, 130, 40, () => alternaSom());
   }
+  // knob de volume: arrasta (cima/direita aumenta), rodinha do mouse, ou clica nos - e +
+  function desenhaKnob(x, y) {
+    const r = 22, cx = x + 170, cy = y + 30;
+    txt(ctx, x, y + 20, 'VOLUME', OFF, 2);
+    caixa(ctx, x + 100, y + 12, 32, 36, VERDE, 'rgba(5,7,6,0.85)', U); txt(ctx, x + 116, y + 20, '-', OFF, 2, { al: 'c' });
+    caixa(ctx, x + 210, y + 12, 32, 36, VERDE, 'rgba(5,7,6,0.85)', U); txt(ctx, x + 226, y + 20, '+', OFF, 2, { al: 'c' });
+    const a0 = Math.PI * 0.75, a1 = Math.PI * 2.25, n = 11;
+    for (let i = 0; i < n; i++) { const a = a0 + (a1 - a0) * i / (n - 1); const on = i / (n - 1) <= volMus + 0.001;
+      ctx.fillStyle = on ? VERDE_CLARO : 'rgba(230,232,220,0.25)'; ctx.fillRect(Math.round(cx + Math.cos(a) * (r + 9)) - 2, Math.round(cy + Math.sin(a) * (r + 9)) - 2, 4, 4); }
+    ctx.fillStyle = PRETO; ctx.beginPath(); ctx.arc(cx, cy, r + 2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#2a2d27'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#3a3e36'; ctx.beginPath(); ctx.arc(cx, cy, r - 6, 0, Math.PI * 2); ctx.fill();
+    const a = a0 + (a1 - a0) * volMus; ctx.strokeStyle = VERDE_CLARO; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * 5, cy + Math.sin(a) * 5); ctx.lineTo(cx + Math.cos(a) * (r - 2), cy + Math.sin(a) * (r - 2)); ctx.stroke();
+    txt(ctx, x + 256, y + 20, Math.round(volMus * 100) + '%', VERDE_CLARO, 2);
+    knobArr = { x: cx - r - 12, y: cy - r - 12, w: 2 * r + 24, h: 2 * r + 24 };
+    zona(x + 100, y + 12, 32, 36, () => { SFX.move(); setVol(volMus - 0.1); });
+    zona(x + 210, y + 12, 32, 36, () => { SFX.move(); setVol(volMus + 0.1); });
+  }
+  const naKnob = p => knobArr && modo === 'titulo' && p.x >= knobArr.x && p.x <= knobArr.x + knobArr.w && p.y >= knobArr.y && p.y <= knobArr.y + knobArr.h;
   let timeSel = 0;
   function telaTime(y0) {
     const tit = modoJogo === 'local' ? 'JOGADOR 1: ESCOLHE O SEU TIME' : 'ESCOLHE O SEU TIME';
@@ -3094,7 +3143,7 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
   // campo do código (HTML, para o teclado do celular aparecer)
   function inputCodigo() { return document.getElementById('codigo'); }
   function mostraInput(v) { const i = inputCodigo(); if (!i) return; i.style.display = v ? 'block' : 'none'; if (v) { i.value = ''; setTimeout(() => i.focus(), 50); } }
-  function posInput(x, y, w, h) { const i = inputCodigo(); if (!i || i.style.display === 'none') return; const r = tela_rect(); i.style.left = r.left + x / W * r.width + 'px'; i.style.top = r.top + y / H * r.height + 'px'; i.style.width = w / W * r.width + 'px'; i.style.height = h / H * r.height + 'px'; i.style.fontSize = h / H * r.height * 0.6 + 'px'; }
+  function posInput(x, y, w, h) { const i = inputCodigo(); if (!i || i.style.display === 'none') return; const r = tela_rect(); if (girado) { const k = r.height / W, cx = r.right - (y + h / 2) * k, cy = r.top + (x + w / 2) * k; i.style.width = w * k + 'px'; i.style.height = h * k + 'px'; i.style.left = cx - w * k / 2 + 'px'; i.style.top = cy - h * k / 2 + 'px'; i.style.transform = 'rotate(90deg)'; i.style.fontSize = h * k * 0.6 + 'px'; return; } i.style.transform = ''; i.style.left = r.left + x / W * r.width + 'px'; i.style.top = r.top + y / H * r.height + 'px'; i.style.width = w / W * r.width + 'px'; i.style.height = h / H * r.height + 'px'; i.style.fontSize = h / H * r.height * 0.6 + 'px'; }
   function tela_rect() { return tela.getBoundingClientRect(); }
 
   let fichaSel = 0, fichaBanda = 'w';
@@ -3135,11 +3184,17 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
     const tx = X + 40 + a.fw * e + 40;
     txt(ctx, tx, Y + 40, `${f.nome}`, claro, 6);
     txt(ctx, tx, Y + 110, `${M.BANDAS[t].nome} · ${f.papel.toLowerCase()}`, OFF, 3, { min: true });
-    const st = [['HP', u.hpMax, 420], ['ATAQUE', Math.round(u.atk), 150], ['DEFESA', u.def, 25]];
+    const mx = maxFicha(); const st = [['HP', u.hpMax, mx.hp], ['ATAQUE', Math.round(u.atk), mx.atk], ['DEFESA', u.def, mx.def]];
     st.forEach(([n, v, mx], i) => { const yy = Y + 170 + i * 44; txt(ctx, tx, yy, n, OFF, 2); barra(ctx, tx + 220, yy, 360, 24, v / mx, cor, COR[t][2], false, true); txt(ctx, tx + 600, yy, String(v), claro, 2); });
     let yy = Y + 360;
     for (const [rot, s] of [['PODER: ' + f.poder, f.desc], ['PASSIVA', f.passiva]]) { txt(ctx, tx, yy, rot, AMARELO, 2); yy += 30; for (const l of quebra(s, 56)) { txt(ctx, tx, yy, l, OFF, 2); yy += 26; } yy += 14; }
     botaoVoltar();
+  }
+  let _mxF = null;
+  function maxFicha() {
+    if (_mxF) return _mxF; const B0 = M.novaBatalha(1); const m = { hp: 0, atk: 0, def: 0 };
+    for (const k in B0.U) { const u = B0.U[k]; m.hp = Math.max(m.hp, u.hpMax); m.atk = Math.max(m.atk, u.atk); m.def = Math.max(m.def, u.def); }
+    _mxF = { hp: m.hp * 1.1, atk: m.atk * 1.1, def: m.def * 1.1 }; return _mxF;
   }
   function botaoVoltar() { const x = 60, y = H - 90; caixa(ctx, x, y, 220, 54, VERDE, 'rgba(5,7,6,0.85)', U); txt(ctx, x + 110, y + 12, 'VOLTAR', OFF, 3, { al: 'c' }); zona(x, y, 220, 54, () => { SFX.volta(); modo = 'titulo'; }); }
   function telaAjuda() {
@@ -3153,7 +3208,7 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
       ['ITEM', 'BOLSA DO TIME: 2 ENERGÉTICOS (CURA), 1 PALHETA DA SORTE (+50 PODER), 1 CABO P10 (LEVANTA QUEM CAIU), 1 CIGARRO (FUMAÇA: O PRÓXIMO GOLPE NELE TEM 30% DE CHANCE DE ERRAR).'],
       ['NO RITMO', 'O METRÔNOMO TOCA 1, 2, 3, 4 NUM ANDAMENTO QUE MUDA TODA VEZ; APERTA NA 5ª NOTA. ACERTOU: +25% DE DANO OU -35% DE DANO TOMADO. ERROU: O ATAQUE SAI 20% MAIS FRACO, OU VOCÊ TOMA O DANO INTEIRO.'],
       ['STATUS', 'ATORDOADO PERDE A VEZ. DESAFINADO BATE 30% MAIS FRACO. SURDO NÃO GANHA PODER. PROVOCADO SÓ PODE BATER EM QUEM PROVOCOU. BLINDADO TOMA MENOS DANO.'],
-      ['BANDAS', 'BANDA COM MENOS INTEGRANTES BATE MAIS FORTE. EM MILHARES DE LUTAS CPU x CPU DEU 50/50.'],
+      ['BANDAS', 'BANDA COM MENOS INTEGRANTES BATE MAIS FORTE.'],
     ];
     let y = 120;
     for (const [a, b] of L) { txt(ctx, 160, y, a, VERDE_CLARO, 3); let yy = y; for (const l of quebra(b, 70)) { txt(ctx, 480, yy + 4, l, OFF, 2); yy += 28; } y = Math.max(y + 50, yy + 20); }
@@ -3177,19 +3232,23 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
   }
 
   // ---------------- entrada ----------------
-  function ponto(ev) { const r = tela.getBoundingClientRect(); return { x: (ev.clientX - r.left) / r.width * W, y: (ev.clientY - r.top) / r.height * H }; }
+  function ponto(ev) { const r = tela.getBoundingClientRect(); if (girado) return { x: (ev.clientY - r.top) / r.height * W, y: (r.right - ev.clientX) / r.width * H }; return { x: (ev.clientX - r.left) / r.width * W, y: (ev.clientY - r.top) / r.height * H }; }
   tela.addEventListener('pointerdown', ev => {
-    iniciaAudio(); const p = ponto(ev);
+    iniciaAudio(); deitaCelular(); const p = ponto(ev);
     if (timingW) { apertaTiming(); return; }
+    if (naKnob(p)) { knob = { x: p.x, y: p.y, v: volMus }; try { tela.setPointerCapture(ev.pointerId); } catch (e) {} return; }
     for (let i = caixasClique.length - 1; i >= 0; i--) { const z = caixasClique[i]; if (p.x >= z.x && p.x <= z.x + z.w && p.y >= z.y && p.y <= z.y + z.h) { z.cb(); return; } }
     if (ui && ui.etapa === 'alvo') { const g = { x: p.x / S, y: p.y / S }; for (const id of ui.alvos) { const q = pe(id); if (Math.abs(g.x - q.x) < 22 && g.y < q.y + 4 && g.y > q.y - CH[id].alt) { cliqueUnidade(id); return; } } }
     if (vozAtual && modo === 'batalha') { pularVoz = true; paraVoz(); }
   });
   tela.addEventListener('pointermove', ev => {
     const p = ponto(ev);
+    if (knob) { setVol(knob.v + ((p.x - knob.x) - (p.y - knob.y)) / 200); return; }
     for (let i = caixasClique.length - 1; i >= 0; i--) { const z = caixasClique[i]; if (z.hover && p.x >= z.x && p.x <= z.x + z.w && p.y >= z.y && p.y <= z.y + z.h) { z.hover(); return; } }
     if (ui && ui.etapa === 'alvo') { const g = { x: p.x / S, y: p.y / S }; for (const id of ui.alvos) { const q = pe(id); if (Math.abs(g.x - q.x) < 22 && g.y < q.y + 4 && g.y > q.y - CH[id].alt) { hoverUnidade(id); return; } } }
   });
+  const soltaKnob = () => { knob = null; }; tela.addEventListener('pointerup', soltaKnob); tela.addEventListener('pointercancel', soltaKnob);
+  tela.addEventListener('wheel', ev => { const p = ponto(ev); if (naKnob(p)) { ev.preventDefault(); setVol(volMus + (ev.deltaY < 0 ? 0.05 : -0.05)); } }, { passive: false });
   window.addEventListener('keydown', ev => {
     iniciaAudio();
     const k = ev.key;
@@ -3240,7 +3299,26 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
   });
 
   // tamanho
-  function ajusta() { const r = Math.min(window.innerWidth / W, window.innerHeight / H); tela.style.width = W * r + 'px'; tela.style.height = H * r + 'px'; }
+  // celular em pé: o jogo já aparece deitado (canvas girado 90°), então funciona mesmo com a rotação automática desligada.
+  // no primeiro toque tenta tela cheia + travar em paisagem (Android); se der certo a tela vira de verdade.
+  let girado = false;
+  const toque = () => window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
+  function ajusta() {
+    const iw = window.innerWidth, ih = window.innerHeight; girado = toque() && ih > iw;
+    const r = girado ? Math.min(ih / W, iw / H) : Math.min(iw / W, ih / H);
+    tela.style.width = W * r + 'px'; tela.style.height = H * r + 'px';
+    tela.style.transform = girado ? 'rotate(90deg)' : '';
+    if (girado) { tela.style.position = 'fixed'; tela.style.left = (iw - W * r) / 2 + 'px'; tela.style.top = (ih - H * r) / 2 + 'px'; }
+    else { tela.style.position = ''; tela.style.left = ''; tela.style.top = ''; }
+  }
+  let tentouDeitar = false;
+  function deitaCelular() {
+    if (tentouDeitar || !toque()) return; tentouDeitar = true;
+    const el = document.documentElement, fs = el.requestFullscreen || el.webkitRequestFullscreen;
+    try { const pr = fs && fs.call(el, { navigationUI: 'hide' }); const trava = () => { try { const o = screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape'); if (o && o.catch) o.catch(() => {}); } catch (e) {} };
+      if (pr && pr.then) pr.then(trava, () => {}); else trava(); } catch (e) {}
+  }
+  window.addEventListener('orientationchange', () => setTimeout(ajusta, 200));
   window.addEventListener('resize', ajusta); ajusta();
 
   // teste: window.__wb para inspeção
