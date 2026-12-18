@@ -2424,7 +2424,7 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
     { id: 'jacks', nome: "JACK'S GARAGE", cidade: 'CASCAVEL - PR' },
     { id: 'toca', nome: 'TOCA DO RAUL', cidade: 'TOLEDO - PR' },
     { id: 'nordicos', nome: 'NÓRDICOS BAR', cidade: 'UMUARAMA - PR' },
-    { id: 'chale', nome: 'CHALÉ ROCK BAR', cidade: 'PALCO NA TENDA' },
+    { id: 'chale', nome: 'CHALÉ ROCK BAR', cidade: 'MAL. C. RONDON - PR' },
     { id: 'aleatorio', nome: 'ALEATÓRIO', cidade: 'A CPU ESCOLHE' },
   ];
   const IDS_MAPA = MAPAS.filter(m => m.id !== 'aleatorio').map(m => m.id);
@@ -2483,6 +2483,11 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
   function rodape() {
     const t = ui && ui.humano ? (rotulo(A_TIME[ui.id]) ? rotulo(A_TIME[ui.id]) + ' · ' : '') + 'SETAS/WASD ESCOLHE · ENTER/ESPAÇO CONFIRMA · ESC VOLTA · OU CLICA/TOCA' : timingW ? '' : esperandoRemoto ? 'VEZ DO ADVERSÁRIO' + '...'.slice(0, (tick >> 4) % 4) : (vozAtual ? 'CLIQUE PARA PULAR O SOM' : '');
     if (t) txt(ctx, W / 2, H - 40, t, 'rgba(230,232,220,0.75)', 2, { al: 'c' });
+    // botão sair (clica duas vezes para confirmar)
+    const conf = tick - sairConf < TPS * 3, sx = 24, sy = H - 66;
+    caixa(ctx, sx, sy, conf ? 300 : 130, 46, conf ? '#ff6060' : VERDE, 'rgba(5,7,6,0.85)', U);
+    txt(ctx, sx + (conf ? 150 : 65), sy + 10, conf ? 'SAIR MESMO?' : 'SAIR', conf ? '#ff6060' : OFF, 2, { al: 'c' });
+    zona(sx, sy, conf ? 300 : 130, 46, () => { if (tick - sairConf < TPS * 3) { SFX.volta(); sairPartida(); } else { sairConf = tick; SFX.move(); } });
     // botão som
     const bx = W - 130, by = H - 52;
     txt(ctx, bx, by + 4, somLigado ? 'SOM: ON' : 'SOM: OFF', OFF, 2);
@@ -2926,12 +2931,21 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
     if (online) enviaMov(Object.assign({ k }, v));
     return v;
   }
+  let partidaGen = 0, sairConf = -1e9;
+  // sair no meio da luta: abandona a partida (as animações pendentes ficam paradas) e volta ao menu
+  function sairPartida() {
+    partidaGen++; rodando = false; timingW = null; ui = null; banner = null; msg = null; vezId = null; esperandoRemoto = false;
+    esperas = []; vfxLimpa(); fx = []; flut = []; for (const id in SP) { SP[id].res = null; SP[id].sel = null; }
+    pularVoz = true; paraVoz(); saiSala(); B = null; modo = 'titulo'; telaAt = 'inicio'; tituloSel = 0;
+  }
   async function partida() {
+    const gen = ++partidaGen; const fora = () => gen !== partidaGen; pularVoz = false;
     rodando = true; B = M.novaBatalha(online ? online.seed : undefined); resetSprites(); vfxLimpa(); fx = []; flut = []; banner = null; ui = null; vezId = null; msg = null;
     modo = 'batalha';
-    txtCentro('wallita x BANDA ROSA', OFF, 1.0); await espera(1.0);
-    txtCentro('PANCADARIA!', VERDE_CLARO, 0.6); await espera(0.6);
+    txtCentro('wallita x BANDA ROSA', OFF, 1.0); await espera(1.0); if (fora()) return;
+    txtCentro('PANCADARIA!', VERDE_CLARO, 0.6); await espera(0.6); if (fora()) return;
     for (;;) {
+      if (fora()) return;
       const { id, ev } = M.proximoTurno(B);
       for (const e of ev) if (e.tipo === 'pula') { vezId = e.id; flutua(e.id, 'ATORDOADO... PERDEU A VEZ', AMARELO, 2); await espera(0.8); }
       if (!id) break;
@@ -2947,22 +2961,23 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
         if (of0(e.acao)) tA = quem === 'humano' ? await timing('ataque', t, rotulo(t)) : M.cpuTiming(B, nivelCPU);
         return { acao: e.acao, alvo: e.alvo || null, item: e.item || null, tA };
       });
-      if (!e) return;
+      if (!e || fora()) return;
       SP[id].sel = null;
       let tD = 0;
       if (of0(e.acao)) {
         const defT = M.outro(t);
         const d = await decide(defT, async () => ({ tD: controle[defT] === 'humano' ? await timing('defesa', defT, rotulo(defT) || 'SEGURA ESSA!') : M.cpuTiming(B, nivelCPU) }));
-        if (!d) return; tD = d.tD;
+        if (!d || fora()) return; tD = d.tD;
       }
       const res = M.agir(B, id, e.acao, e.alvo, e.item, e.tA, tD);
       if (of0(e.acao) && e.tA === 2 && quem !== 'cpu') flutua(id, 'NO RITMO!', AMARELO, 3, -30);
-      await animaAcao(res);
+      await animaAcao(res); if (fora()) return;
       vezId = null;
       await espera(0.1);
     }
+    if (fora()) return;
     vezId = null; sincVis();
-    await espera(0.8);
+    await espera(0.8); if (fora()) return;
     modo = 'fim'; rodando = false;
   }
 
