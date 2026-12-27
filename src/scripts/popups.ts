@@ -17,10 +17,21 @@ function mostra(id: string) {
   p.querySelectorAll('img').forEach((i) => i.addEventListener('load', () => encaixa(p, p.offsetLeft, p.offsetTop), { once: true }));
 }
 const capas = new Map([...pops.values()].filter((p) => p.querySelector('.capa')).map((p) => [p, p.querySelector('.capa')!]));
-function fecha(p: HTMLElement) { if (p.dataset.pop === 'fogos') { calaSom(); acesos = false; } some(p); if (p.classList.contains('tocando')) { const t = p.querySelector('.tela')!; t.replaceWith(capas.get(p)!); p.classList.remove('tocando'); } if (celular.matches && fila.length) setTimeout(() => mostra(fila.shift()!), 260); }
+function fecha(p: HTMLElement) { if (p.dataset.pop === 'fogos') { calaSom(); acesos = false; } some(p); if (p.classList.contains('tocando')) { const t = p.querySelector('.tela')!; t.replaceWith(capas.get(p)!); p.classList.remove('tocando'); p.style.width = ''; } if (celular.matches && fila.length) setTimeout(() => mostra(fila.shift()!), 260); }
 
 for (const p of pops.values()) { arrasta(p, p.querySelector('header')!); p.addEventListener('pointerdown', () => { naFrente(p); }); p.querySelector('[data-tchau]')!.addEventListener('click', () => fecha(p)); p.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('[data-abre]')) fecha(p); }); }
-addEventListener('resize', () => { for (const p of visiveis()) encaixa(p, p.offsetLeft, p.offsetTop); });
+addEventListener('resize', () => { for (const p of visiveis()) { if (p.style.width) larguraDoClipe(p, p.offsetWidth); encaixa(p, p.offsetLeft, p.offsetTop); } });
+
+// ---- o vírus do clipe, tocando: puxa o canto (ou aperta o quadradinho) para mudar o tamanho, sempre em 16 por 9 e dentro da tela
+function larguraDoClipe(p: HTMLElement, l: number) {
+  if (celular.matches) { p.style.width = ''; return; }
+  const a = area(), resto = p.offsetHeight - p.querySelector<HTMLElement>('.tela')!.offsetHeight, cabe = Math.min(a.w - 28, (a.h - 28 - resto) * 16 / 9); p.style.width = Math.round(Math.max(300, Math.min(l, cabe))) + 'px';
+}
+{ const p = pops.get('clipe')!, canto = p.querySelector<HTMLElement>('.canto')!; let antes = 0;
+  canto.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); e.stopPropagation(); naFrente(p); canto.setPointerCapture(e.pointerId); antes = 0; const x = e.clientX, y = e.clientY, l = p.offsetWidth;
+    const move = (m: PointerEvent) => { larguraDoClipe(p, l + Math.max(m.clientX - x, (m.clientY - y) * 16 / 9)); encaixa(p, p.offsetLeft, p.offsetTop); }, solta = () => { for (const f of ['pointerup', 'pointercancel']) canto.removeEventListener(f, solta); canto.removeEventListener('pointermove', move); };
+    canto.addEventListener('pointermove', move); canto.addEventListener('pointerup', solta); canto.addEventListener('pointercancel', solta); });
+  p.querySelector('[data-maior]')!.addEventListener('click', () => { const l = p.offsetWidth, meioX = p.offsetLeft + l / 2, meioY = p.offsetTop + p.offsetHeight / 2; larguraDoClipe(p, antes || 9999); antes = antes ? 0 : l; encaixa(p, meioX - p.offsetWidth / 2, meioY - p.offsetHeight / 2); }); }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented && !abertasAgora().length) { const p = visiveis().sort((a, b) => +b.style.zIndex - +a.style.zIndex)[0]; if (p) fecha(p); } });
 
 // ---- sozinhos, só no começo e só se faz mais de 30 minutos desde a última vez

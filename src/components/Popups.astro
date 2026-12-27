@@ -10,9 +10,10 @@ const clipe = VIDEOS[0];
     <div class="lado"><img src={arq('img/solteira.webp')} width="740" height="493" alt="" loading="lazy" /><div><p class="grito">Mães solteiras buscam homens que ouvem <span class="caixa">wallita</span></p><p>Fale com uma agora!</p><button class="bt rosa" data-fogos>FALE COM ELA!!</button></div></div>
   </section>
   <section class="pop" data-pop="clipe" style="--cor:#6bb90e" role="dialog" aria-label="Clipe oficial" hidden>
-    <header><h2>CLIPE OFICIAL</h2><button data-tchau aria-label="Fechar">X</button></header>
+    <header><h2>CLIPE OFICIAL</h2><button class="so-pc" data-maior aria-label="Aumentar"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 0h8v8H0zM1 2v5h6V2z" fill-rule="evenodd" /></svg></button><button data-tchau aria-label="Fechar">X</button></header>
     <a class="capa" href={`https://www.youtube.com/watch?v=${clipe.yt}`} data-video={clipe.yt} target="_blank" rel="noopener" aria-label="Assistir MAKE YOU BLUSH"><img src={DEMO ? arq(clipe.capa) : `https://img.youtube.com/vi/${clipe.yt}/mqdefault.jpg`} data-reserva={arq(clipe.capa)} width="320" height="180" alt="" loading="lazy" /><i class="play" aria-hidden="true"></i></a>
     <div class="miolo"><p class="grito">MAKE YOU BLUSH</p></div>
+    <button class="canto so-pc" aria-label="Puxe para mudar o tamanho" tabindex="-1"></button>
   </section>
   <section class="pop" data-pop="merch" style="--cor:#ffb02e" role="dialog" aria-label="Loja wallita" hidden>
     <header><h2>LOJA wallita, MERCH!!!</h2><button data-tchau aria-label="Fechar">X</button></header>
@@ -43,14 +44,14 @@ const clipe = VIDEOS[0];
   .pop header { display: flex; align-items: center; min-height: 32px; background: var(--cor); color: var(--tinta); padding-left: 10px; box-shadow: inset 0 3px rgb(255 255 255 / .35), inset 0 -4px rgb(0 0 0 / .28); cursor: grab; touch-action: none; user-select: none; } .pop h2 { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 700 13px/1.5 var(--texto); }
   .pop header button { width: 36px; height: 34px; font: 700 16px/1 var(--pixel); } .pop header button:hover { background: rgb(0 0 0 / .8); color: #fff; }
   .miolo { display: grid; justify-items: center; gap: 10px; padding: 10px 12px 12px; font-size: 14px; text-align: center; line-height: 1.3; } .miolo > img { width: auto; max-width: 100%; height: auto; max-height: 180px; } .grito { font: 700 20px/1.05 var(--titulo); text-wrap: balance; color: #fff; } .grito .caixa, .bt .caixa { text-transform: none; }
-  .dupla { display: flex; gap: 10px; justify-content: center; } .dupla img { width: 100px; height: 88px; object-fit: cover; border: 3px solid var(--linha); } .pop .capa { display: block; border: 0; } .pop .tela { width: 100%; } .pop.tocando { width: 480px; }
+  .dupla { display: flex; gap: 10px; justify-content: center; } .dupla img { width: 100px; height: 88px; object-fit: cover; border: 3px solid var(--linha); } .pop .capa { display: block; border: 0; } .pop .tela { width: 100%; } .pop.tocando { width: 480px; } .pop:not(.tocando) :is(.canto, [data-maior]) { display: none; } .pop [data-maior] { display: grid; place-items: center; } .pop [data-maior] svg { width: 12px; height: 12px; fill: currentColor; shape-rendering: crispEdges; }
   .lado { display: grid; } .lado > img { width: 100%; height: 118px; object-fit: cover; object-position: 50% 30%; } .lado > div { display: grid; gap: 8px; justify-items: center; padding: 14px 16px 16px; text-align: center; line-height: 1.3; }
   .anuncio { display: block; width: 100%; } .anuncio img { width: 100%; height: auto; } #fogos { display: block; width: 100%; height: auto; background: #07090f; image-rendering: pixelated; }
   .pop.voando { animation: voa 1.3s cubic-bezier(.5, -.3, .9, .6) forwards; pointer-events: none; } @keyframes voa { to { translate: 40vw -120vh; rotate: 1260deg; scale: .15; } }
   #choro { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 9500; } #choro i { position: absolute; top: -60px; font-style: normal; animation: chora linear forwards; } @keyframes chora { to { transform: translateY(calc(100vh + 120px)) rotate(var(--g)); } }
   /* no celular: baixinho e deitado, para sobrar espaço para se espalhar */
   @media (max-width: 719px), (max-height: 519px) {
-    .pop { width: 290px; } .pop header button { width: 44px; height: 44px; } .lado { grid-template-columns: 38% 1fr; } .lado > img { height: 100%; } .lado > div { padding: 10px 10px 12px; } .grito { font-size: 19px; } .miolo { padding: 10px 12px 12px; gap: 8px; } .dupla img { width: 84px; height: 66px; } .pop .bt { min-height: 44px; padding-inline: 12px; }
+    .pop { width: 290px; } .pop .so-pc { display: none; } .pop header button { width: 44px; height: 44px; } .lado { grid-template-columns: 38% 1fr; } .lado > img { height: 100%; } .lado > div { padding: 10px 10px 12px; } .grito { font-size: 19px; } .miolo { padding: 10px 12px 12px; gap: 8px; } .dupla img { width: 84px; height: 66px; } .pop .bt { min-height: 44px; padding-inline: 12px; }
     [data-pop='rip'] .miolo { grid-template-columns: 44% 1fr; align-items: center; } [data-pop='clipe'] .capa { max-height: 170px; } [data-pop='clipe'] .miolo { padding: 8px; }
   }
 </style>
