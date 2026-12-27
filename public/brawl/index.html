@@ -2419,7 +2419,7 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 
   // ---------------- desenho ----------------
   // mapas: lugares onde a wallita já tocou (Casa Urbana fica de fora por enquanto)
-  const MAPAS = [
+  const MAPAS_TODOS = [
     { id: 'backstage', nome: 'BACKSTAGE', cidade: 'CAMARIM DO SHOW' },
     { id: 'jacks', nome: "JACK'S GARAGE", cidade: 'CASCAVEL - PR' },
     { id: 'toca', nome: 'TOCA DO RAUL', cidade: 'TOLEDO - PR' },
@@ -2427,8 +2427,11 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
     { id: 'chale', nome: 'CHALÉ ROCK BAR', cidade: 'MAL. C. RONDON - PR' },
     { id: 'aleatorio', nome: 'ALEATÓRIO', cidade: 'A CPU ESCOLHE' },
   ];
+  // no ar por enquanto: só os lugares das datas da tour (Jack's e Toca). os outros ficam guardados aqui pra voltar depois.
+  const MAPAS_NO_AR = ['jacks', 'toca'];
+  const MAPAS = MAPAS_TODOS.filter(m => MAPAS_NO_AR.includes(m.id) || m.id === 'aleatorio');
   const IDS_MAPA = MAPAS.filter(m => m.id !== 'aleatorio').map(m => m.id);
-  let mapa = 'backstage', mapaSel = 0, timeEscolhido = 'w';
+  let mapa = MAPAS_NO_AR[0], mapaSel = 0, timeEscolhido = 'w';
   const imgMapa = (c, m = mapa) => IMG[m === 'backstage' ? c : c + '_' + m] || IMG[c];
   const mapaAleatorio = () => IDS_MAPA[(Math.random() * IDS_MAPA.length) | 0];
   function desenhaCena(dim = 0, ox = 0, oy = 0) {
