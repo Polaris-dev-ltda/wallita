@@ -1,0 +1,11 @@
+---
+import { arq, LINKS } from '../../data/site';
+const fotos = [1, 2, 3, 4, 5, 6];
+---
+<ul class="mural">{fotos.map((n) => <li><button data-foto={n - 1} aria-label={`Ampliar foto ${n}`}><img src={arq(`img/foto${n}-p.webp`)} data-grande={arq(`img/foto${n}.webp`)} width="384" height="480" alt={`Foto ${n} da wallita`} loading="lazy" /></button></li>)}</ul>
+<div class="acoes"><a class="bt" href={LINKS.instagram} target="_blank" rel="noopener">MAIS NO INSTAGRAM</a></div>
+
+<style is:global>
+  .mural { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .mural button { display: block; width: 100%; border: 3px solid var(--linha); } .mural button:hover { border-color: var(--verde); } .mural img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  @container (max-width: 480px) { .mural { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

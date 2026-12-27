@@ -1,0 +1,29 @@
+---
+import '../styles/global.css';
+import { arq, LINKS, DEMO } from '../data/site';
+const titulo = 'wallita', resumo = 'wallita, beatdown de Cascavel, PR. Músicas, clipes, agenda de shows, camisetas, tabs e o joguinho da banda.';
+const banda = { '@context': 'https://schema.org', '@type': 'MusicGroup', name: 'wallita', genre: 'Beatdown', url: 'https://wallita.vercel.app', foundingDate: '2024-11-26', foundingLocation: 'Cascavel, PR, Brasil', sameAs: [LINKS.spotify, LINKS.youtube, LINKS.instagram, LINKS.facebook] };
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>{titulo}</title>
+    {DEMO && <meta name="claude:search" content="Modelo do site novo da banda wallita: uma área de trabalho em pixel 3D com a banda tocando num palco verde. Clique nos ícones para abrir áudio, vídeos, agenda de shows, loja de camisetas, tabs, fotos e o jogo wallita brawl; dá para tocar um trecho de música, trocar o papel de parede e desenhar na tela. Também: site de banda, desktop retrô, homepage interativa." />}
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content={resumo} />
+    <meta name="theme-color" content="#0b0d0b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={resumo} />
+    <meta property="og:url" content="https://wallita.vercel.app/" />
+    <meta property="og:image" content="https://wallita.vercel.app/img/compartilhar.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href={arq('favicon.png')} />
+    <link rel="apple-touch-icon" href={arq('img/icone-celular.png')} />
+    <link rel="preload" as="font" type="font/woff2" href={arq('fonts/wallita-pixel-bold.woff2')} crossorigin />
+    <link rel="preload" as="image" href={arq('img/palco.webp')} fetchpriority="high" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(banda)} />
+  </head>
+  <body><slot /></body>
+</html>

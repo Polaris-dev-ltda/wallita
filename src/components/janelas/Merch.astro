@@ -1,0 +1,26 @@
+---
+// Merch: escolhe cor e tamanho aqui e o pedido chega pronto no WhatsApp
+import { arq, CAMISETA, pedidoCamiseta } from '../../data/site';
+---
+<form class="loja" id="loja">
+  <div class="foto"><img src={arq('img/camisetas.webp')} width="585" height="780" alt="Camisetas da wallita: Clube wallita, preta e branca, e o logo verde na preta" loading="lazy" /></div>
+  <div class="escolhas">
+    <h3 class="titulo">CAMISETA <b class="caixa">wallita</b></h3>
+    <p class="preco">{CAMISETA.preco}</p>
+    <fieldset><legend>Cor</legend><div class="fichas">{CAMISETA.cores.map((c, i) => <label><input type="radio" name="cor" value={c} checked={!i} /><span><i style={`background:${i ? '#f4f1e4' : '#0b0d0b'}`}></i>{c}</span></label>)}</div></fieldset>
+    <fieldset><legend>Tamanho</legend><div class="fichas">{CAMISETA.tamanhos.map((t) => <label><input type="radio" name="tamanho" value={t} checked={t === 'G'} /><span>{t}</span></label>)}</div></fieldset>
+    <fieldset class="cidade"><legend>Entrega</legend><div class="fichas">{CAMISETA.cidades.map((c, i) => <label><input type="radio" name="cidade" value={c} checked={!i} /><span>{c.replace('Cascavel, PR', 'Cascavel,\u00a0PR')}</span></label>)}</div></fieldset>
+    <a class="bt cheio" id="pedir" href={pedidoCamiseta('Preta', 'G', CAMISETA.cidades[0])} target="_blank" rel="noopener">PEDIR NO WHATSAPP</a>
+  </div>
+</form>
+
+<style is:global>
+  /* tudo cabe de uma vez: a foto ocupa só o espaço que as escolhas deixam */
+  .loja { display: grid; grid-template-columns: 34% minmax(0, 1fr); gap: 14px; } .foto { position: relative; min-height: 0; border: 2px solid var(--linha); } .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .escolhas { display: flex; flex-wrap: wrap; align-items: baseline; gap: 9px 16px; } .escolhas .titulo { font-size: 24px; } .preco { font: 700 16px/1 var(--pixel); color: var(--amarelo); } .loja fieldset { border: 0; padding: 0; min-width: 0; } .loja legend { padding: 0 0 4px; font-weight: 700; font-size: 13px; line-height: 1.2; } .cidade { flex: 1 0 100%; }
+  .fichas { display: flex; gap: 6px; } .fichas input { position: absolute; opacity: 0; width: 0; height: 0; } .fichas span { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 42px; min-height: 34px; padding: 2px 9px; background: var(--alto); border: 2px solid var(--linha); font: 700 16px/1.05 var(--titulo); text-align: center; cursor: pointer; } .fichas i { flex: none; width: 15px; height: 15px; border: 2px solid var(--fraco); }
+  .cidade label { flex: 1; display: grid; }
+  .fichas span:hover { border-color: var(--mata); } .fichas input:checked + span { border-color: var(--verde); background: var(--fundo); color: var(--lima); } .fichas input:focus-visible + span { outline: 3px solid var(--amarelo); outline-offset: 3px; }
+  @media (pointer: coarse) { .fichas span { min-height: 44px; min-width: 46px; } }
+  #j-merch .corpo { padding: 14px; } @media (max-width: 719px) and (orientation: portrait) { #j-merch .loja { height: 100%; max-height: 640px; grid-template: minmax(0, 1fr) auto / 1fr; } }
+</style>

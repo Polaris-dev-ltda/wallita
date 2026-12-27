@@ -1,0 +1,20 @@
+---
+// Áudio: trecho da atma Null (que também liga a banda no fundo) e o player do Spotify
+import { arq, LINKS, DEMO } from '../../data/site';
+---
+<div class="disco">
+  <img src={arq('img/capa-p.webp')} width="240" height="240" alt="Capa do single atma Null" loading="lazy" />
+  <div>
+    <p class="etiqueta">SINGLE</p>
+    <h3 class="titulo"><span class="caixa">atma</span> <b class="caixa">Null</b></h3>
+    <div class="acoes"><button class="bt" data-tocar><span data-tocar-texto>TOCAR TRECHO</span></button></div>
+  </div>
+</div>
+{DEMO ? <p class="miudo">No site, o player do Spotify toca aqui dentro.</p> : <div class="embutido spotify" data-embutir={LINKS.spotifyPlayer} data-nome="Player do Spotify da wallita"></div>}
+<a class="bt escuro cheio" href={LINKS.spotify} target="_blank" rel="noopener">ABRIR NO SPOTIFY</a>
+
+<style is:global>
+  .disco { display: flex; gap: 12px; align-items: center; } .disco img { width: 42%; max-width: 104px; height: auto; border: 3px solid var(--linha); } .disco > div { display: grid; gap: 7px; justify-items: start; min-width: 0; }
+  .embutido { background: var(--alto); } .embutido iframe { width: 100%; height: 100%; border: 0; } .spotify { height: 152px; }
+  @container (max-width: 220px) { .disco { flex-direction: column; align-items: stretch; } .disco img { width: 100%; max-width: none; } }
+</style>

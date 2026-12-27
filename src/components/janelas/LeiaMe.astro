@@ -1,0 +1,16 @@
+---
+import { LINKS } from '../../data/site';
+const redes = [['Spotify', '/wallita', LINKS.spotify], ['YouTube', '@WallitaBand', LINKS.youtube], ['Instagram', '@wallitaband', LINKS.instagram], ['Facebook', '/wallita', LINKS.facebook], ['Wikipédia', '/clica', LINKS.wikipedia]];
+---
+<div class="bloco">
+  <h3 class="titulo"><span class="caixa">wallita</span></h3>
+  <p>Somos a wallita.<br />Fazemos som.</p>
+  <p>Segue a gente:</p>
+  <ul>{redes.map(([nome, texto, link]) => <li><a href={link} target="_blank" rel="noopener"><span>{nome}</span><b>{texto}</b></a></li>)}</ul>
+  <p>Valeu!</p>
+</div>
+
+<style is:global>
+  .bloco { display: grid; gap: 8px; } .bloco .titulo { color: var(--verde); } .bloco ul { list-style: none; padding: 0; display: grid; gap: 4px; }
+  .bloco a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 32px; padding: 0 10px; background: var(--alto); color: var(--papel); text-decoration: none; } .bloco a b { color: var(--lima); font: 700 13px/1.2 var(--texto); overflow-wrap: anywhere; } @media (pointer: coarse) { .bloco a { min-height: 44px; } } .bloco a:hover { background: var(--verde); color: var(--tinta); } .bloco a:hover b { color: inherit; }
+</style>

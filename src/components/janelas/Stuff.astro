@@ -1,0 +1,11 @@
+---
+// Um Short da wallita sorteado a cada clique, sem repetir até passar por todos. A lista fica em src/data/site.ts; o sorteio, em src/scripts/conteudo.ts.
+import { arq } from '../../data/site';
+---
+<div class="emPe" id="shorts" data-capa={arq('img/stuff.webp')} data-grande={arq('videos/como_faz_o_som.mp4')} data-leve={arq('videos/como_faz_o_som-leve.mp4')}></div>
+<div class="troca"><button class="bt" id="outroShort">OUTRO SHORT</button></div>
+
+<style is:global>
+  .emPe { flex: 1; min-height: 0; background: #000; } .emPe > * { display: block; width: 100%; height: 100%; border: 0; object-fit: contain; }
+  .troca { flex: none; display: flex; justify-content: center; padding: 8px 28px calc(8px + env(safe-area-inset-bottom)); }
+</style>

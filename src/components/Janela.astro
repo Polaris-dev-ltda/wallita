@@ -1,0 +1,50 @@
+---
+// Janela da área de trabalho. No computador arrasta, aumenta, minimiza e vai para a barra; no celular abre em tela cheia.
+// Quem controla é src/scripts/janelas.ts.
+import { ICONES } from '../data/site';
+interface Props { id: string; cheia?: boolean }
+const { id, cheia = false } = Astro.props, dado = ICONES.find((i) => i.id === id)!, linha = ICONES.indexOf(dado);
+---
+<section class="janela" id={'j-' + id} data-id={id} data-hash={dado.hash} data-nome={dado.nome} data-larg={dado.larg} data-alt={dado.alt || undefined} role="dialog" aria-labelledby={'t-' + id} tabindex="-1" hidden>
+  <header class="faixa">
+    <button class="cmd voltar" data-cmd="fecha" aria-label="Voltar"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M4 0h2v2H4v1H3v2h1v1h2v2H4V7H3V6H2V5H1V3h1V2h1V1h1z" /></svg></button>
+    <i class="mini" style={`--linha:${linha}`} aria-hidden="true"></i>
+    <h2 id={'t-' + id}>{dado.titulo}</h2>
+    <button class="cmd so-pc" data-cmd="minimiza" aria-label="Minimizar"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1 5h6v2H1z" /></svg></button>
+    <button class="cmd so-pc" data-cmd="maximiza" aria-label="Aumentar"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 0h8v8H0zM1 2v5h6V2z" fill-rule="evenodd" /></svg></button>
+    <button class="cmd fecha" data-cmd="fecha" aria-label="Fechar"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 0h2v1h1v1h2V1h1V0h2v2H7v1H6v2h1v1h1v2H6V7H5V6H3v1H2v1H0V6h1V5h1V3H1V2H0z" /></svg></button>
+  </header>
+  <div class:list={['corpo', { cheia }]}><slot /></div>
+  <slot name="sobre" />
+  <button class="canto so-pc" data-cmd="tamanho" aria-label="Puxe para mudar o tamanho" tabindex="-1"></button>
+</section>
+
+<style is:global>
+  .janela { position: fixed; left: 0; top: 0; display: flex; flex-direction: column; min-width: 230px; min-height: 150px; background: var(--painel); outline: none;
+    box-shadow: -3px 0 var(--mata), 3px 0 var(--mata), 0 -3px var(--mata), 0 3px var(--mata), 9px 9px 0 3px rgb(0 0 0 / .42); }
+  .janela.frente { box-shadow: -3px 0 var(--verde), 3px 0 var(--verde), 0 -3px var(--verde), 0 3px var(--verde), 9px 9px 0 3px rgb(0 0 0 / .42); }
+  .faixa { flex: none; display: flex; align-items: center; gap: 2px; min-height: 36px; padding: 0 2px 0 8px; background: var(--mata); color: var(--tinta); box-shadow: inset 0 3px #6da33a, inset 0 -4px #356508; touch-action: none; user-select: none; }
+  .frente .faixa { background: var(--verde); box-shadow: inset 0 3px var(--lima), inset 0 -4px var(--mata); } .faixa { cursor: grab; } .faixa:active { cursor: grabbing; }
+  .faixa h2 { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 700 14px/1.5 var(--texto); padding: 0 6px; }
+  .mini { flex: none; width: 32px; height: 32px; margin: -3px 0 0; scale: .8; background: url('/img/icones-32.webp') 0 calc(var(--linha) * -32px) / 32px auto no-repeat; image-rendering: pixelated; }
+  .cmd { flex: none; display: grid; place-items: center; width: 36px; height: 36px; } .cmd svg { width: 12px; height: 12px; fill: currentColor; shape-rendering: crispEdges; } .cmd:hover { background: rgb(255 255 255 / .28); } .cmd.fecha:hover { background: var(--vermelho); color: #fff; } .cmd:focus-visible { outline-offset: -4px; outline-color: #fff; }
+  .voltar { display: none; } @media (min-width: 720px) and (min-height: 520px) { .faixa .cmd { width: 28px; } }
+  .corpo { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 16px; container-type: inline-size; scrollbar-color: var(--mata) transparent; scrollbar-width: thin; } .corpo.cheia { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .corpo > * + * { margin-top: 12px; } @media (min-width: 720px) and (min-height: 520px) { #j-audio, #j-agenda, #j-leiame, #j-lixeira, #j-downloads { & .corpo { padding: 12px; font-size: 14px; } & .corpo > * + * { margin-top: 9px; } & .titulo { font-size: 22px; } } } .corpo.cheia > * + * { margin-top: 0; }
+  .canto { position: absolute; right: 0; bottom: 0; width: 24px; height: 24px; cursor: nwse-resize; touch-action: none; background: linear-gradient(135deg, transparent 50%, var(--mata) 50% 62%, transparent 62% 74%, var(--mata) 74% 86%, transparent 86%); }
+  .janela.maxi .canto { display: none; }
+
+  /* abre e fecha se desfazendo em pontinhos */
+  .janela.abrindo, .pop.abrindo { animation: junta .22s steps(1) both; } .janela.fechando, .pop.fechando { animation: junta .16s steps(1) reverse both; pointer-events: none; }
+  @keyframes junta {
+    0% { mask: var(--d1) 0 0 / 16px; } 25% { mask: var(--d2) 0 0 / 16px; } 50% { mask: var(--d3) 0 0 / 16px; } 75% { mask: var(--d4) 0 0 / 16px; } 100% { mask: none; }
+  }
+
+  /* celular: tela cheia, com a seta de voltar */
+  @media (max-width: 719px), (max-height: 519px) {
+    .janela { inset: 0 !important; width: auto !important; height: auto !important; min-width: 0; min-height: 0; max-height: none !important; transform: none !important; box-shadow: none !important; padding-top: env(safe-area-inset-top); background: var(--painel); }
+    .faixa { min-height: 48px; padding: 0 4px; cursor: default; } .voltar { display: grid; } .cmd { width: 48px; height: 48px; } .cmd svg { width: 16px; height: 16px; } .so-pc, .faixa .mini { display: none; }
+    .corpo { padding: 20px max(16px, env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+  }
+  @media (max-height: 519px) and (orientation: landscape) { .faixa { min-height: 44px; } .cmd { width: 44px; height: 44px; } }
+</style>

@@ -1,0 +1,10 @@
+---
+import { LINKS, DEMO } from '../../data/site';
+---
+<p class="frase">A gente joga fora o que não presta... mas às vezes a gente <b>RECICLA.</b></p>
+{DEMO ? <p class="miudo">No site, o player do Spotify toca aqui dentro.</p> : <div class="embutido spotify" data-embutir={LINKS.spotifyPlayer} data-nome="Player do Spotify da wallita"></div>}
+<a class="bt cheio" href={LINKS.spotify} target="_blank" rel="noopener">OUVIR NO SPOTIFY</a>
+
+<style is:global>
+  .frase { font: 700 18px/1.2 var(--titulo); text-wrap: balance; } .frase b { color: var(--verde); }
+</style>

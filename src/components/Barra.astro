@@ -1,0 +1,73 @@
+---
+// Barra de baixo: menu, janelas abertas, bagunças (vírus, papel de parede, desenhar) e relógio
+import { arq, LINKS, ICONES, PAREDES, CORES, zap } from '../data/site';
+interface Props { proximo?: string }
+const { proximo } = Astro.props;
+const redes = [['Spotify', LINKS.spotify], ['YouTube', LINKS.youtube], ['Instagram', LINKS.instagram], ['WhatsApp', zap('Oi, wallita! 🤘')]];
+const direto = ['audio', 'videos', 'agenda', 'merch', 'tabs', 'brawl'].map((id) => ICONES.find((i) => i.id === id)!);
+---
+<footer class="barra" id="barra">
+  <button class="inicio" id="inicio" aria-expanded="false" aria-controls="menu"><img src={arq('img/logo-p.webp')} width="96" height="92" alt="" /><span>wallita</span></button>
+  <div class="abertas" id="abertas" aria-label="Janelas abertas"></div>
+  <a class="proximo" id="proximo" href="#agenda" data-abre="agenda" title="Ver todos os shows" hidden={!proximo}><i class="mini" style="--linha:2" aria-hidden="true"></i><small>PRÓXIMO SHOW</small><span id="proximoTexto">{proximo}</span></a>
+  <div class="bandeja">
+    <button id="tocar" data-tocar aria-pressed="false"><svg viewBox="0 0 8 8" width="16" height="16" aria-hidden="true"><path class="toca" d="M1 0h2v1h2v1h1v1h1v2H6v1H5v1H3v1H1z" /><path class="para" d="M1 0h2v8H1zM5 0h2v8H5z" /></svg><span data-tocar-texto>TOCAR</span><i class="tempo" aria-hidden="true"></i></button>
+    <button data-barra="virus" aria-label="Soltar os vírus"><i class="mini" style="--linha:12"></i><span>VÍRUS</span></button>
+    <button data-barra="parede" aria-label="Trocar o papel de parede" aria-expanded="false" aria-controls="painelParede"><i class="mini" style="--linha:13"></i><span>WALLPAPER</span></button>
+    <button data-barra="desenhar" aria-label="Desenhar na tela"><i class="mini" style="--linha:14"></i><span>DESENHAR</span></button>
+    <time id="relogio">00:00</time>
+  </div>
+</footer>
+
+<nav class="folha" id="menu" aria-label="Menu" hidden>
+  <p class="folha-topo"><img src={arq('img/logo.webp')} width="640" height="612" alt="" loading="lazy" /><span>Beatdown de<br />Cascavel, PR</span></p>
+  <ul>{direto.map((d) => <li><a href={'#' + d.hash} data-abre={d.id}><i class="mini" style={`--linha:${ICONES.indexOf(d)}`} aria-hidden="true"></i>{d.nome}</a></li>)}</ul>
+  <ul class="redes">{redes.map(([nome, link]) => <li><a href={link} target="_blank" rel="noopener">{nome}</a></li>)}</ul>
+</nav>
+
+<section class="folha" id="painelParede" aria-label="Papel de parede" hidden>
+  <header><h2>PAPEL DE PAREDE</h2><button class="cmd" data-fecha-folha aria-label="Fechar"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 0h2v1h1v1h2V1h1V0h2v2H7v1H6v2h1v1h1v2H6V7H5V6H3v1H2v1H0V6h1V5h1V3H1V2H0z" /></svg></button></header>
+  <label class="chave" id="chavePalco" hidden><input type="checkbox" id="movimento" checked /><span aria-hidden="true"></span>Palco se mexendo</label>
+  <div class="paredes" id="paredes">
+    <button data-parede="" aria-pressed="true"><canvas id="miniPaisagem" aria-hidden="true"></canvas><span>Winllita</span></button>
+    <button data-parede="palco" aria-pressed="false" class="do-palco"><img src={arq('img/palco.webp')} width="403" height="349" alt="" loading="lazy" /><span>Palco 3D</span></button>
+    <button id="mandarFoto"><i aria-hidden="true">+</i><span>A sua foto</span></button>
+    {PAREDES.map(([a, nome]) => <button data-parede={arq(`img/${a}.webp`)} aria-pressed="false" class="mistura"><img src={arq(`img/${a}-p.webp`)} alt="" loading="lazy" /><span>{nome}</span></button>)}
+  </div>
+  <input type="file" id="arquivoFoto" accept="image/*" hidden />
+</section>
+
+<section class="desenho" id="desenho" aria-label="Desenhar na tela" hidden>
+  <canvas id="telaDesenho"></canvas>
+  <div class="tintas">{CORES.map((c, i) => <button style={`--c:${c}`} data-cor={c} aria-label={'Cor ' + (i + 1)} aria-pressed={!i ? 'true' : 'false'}></button>)}<button class="bt escuro" id="limparDesenho">LIMPAR</button><button class="bt" id="fechaDesenho">FECHAR</button></div>
+</section>
+<div class="solte" id="solte" hidden><p class="titulo">SOLTA <b>A FOTO</b></p></div>
+
+<style is:global>
+  .barra { position: fixed; inset: auto 0 0; z-index: 9000; height: calc(var(--barra) + env(safe-area-inset-bottom)); padding: 4px max(8px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px, env(safe-area-inset-left)); display: flex; align-items: center; gap: 8px; background: rgb(14 19 13 / .94); box-shadow: 0 -3px var(--linha); }
+  .barra button { touch-action: manipulation; } .inicio { flex: none; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px 3px 8px; background: var(--verde); color: var(--tinta); font: 700 16px/1 var(--pixel); box-shadow: inset 0 3px var(--lima), inset 0 -4px var(--mata); } .inicio img { width: 26px; height: auto; filter: brightness(0); } .inicio:hover, .inicio[aria-expanded='true'] { background: var(--lima); }
+  /* próximo show: sempre no centro da barra; as janelas abertas ficam entre ele e o menu */
+  .proximo { position: absolute; left: 50%; translate: -50%; display: flex; align-items: center; gap: 6px; height: 38px; max-width: 270px; padding: 0 12px; color: var(--papel); font: 700 13px/1.2 var(--texto); text-decoration: none; white-space: nowrap; touch-action: manipulation; } .proximo small { font-size: 10px; color: var(--lima); } .proximo span { overflow: hidden; text-overflow: ellipsis; } .proximo:hover { background: var(--linha); }
+  #tocar { position: relative; display: none; } .com-palco #tocar { display: flex; } #tocar svg { width: 14px; height: 14px; fill: var(--lima); shape-rendering: crispEdges; } #tocar .para, #tocar[aria-pressed='true'] .toca { display: none; } #tocar[aria-pressed='true'] .para { display: block; } .tempo { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--verde); }
+  .abertas { max-width: calc(50vw - 300px); flex: 1; min-width: 0; display: flex; gap: 6px; overflow: hidden; } .abertas button { flex: 0 1 190px; min-width: 44px; display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px 0 2px; background: var(--alto); font: 500 13px/1 var(--texto); text-align: left; } .abertas span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 1.5; } .abertas button:hover { background: var(--linha); } .abertas .frente { box-shadow: inset 0 -4px var(--verde); background: var(--linha); }
+  .bandeja { flex: none; display: flex; align-items: center; gap: 2px; margin-left: auto; } .bandeja button { display: flex; align-items: center; gap: 3px; height: 38px; min-width: 44px; justify-content: center; padding: 0 8px; font: 500 13px/1 var(--texto); color: var(--papel); } .bandeja button:hover, .bandeja [aria-expanded='true'] { background: var(--linha); } .bandeja time { padding: 2px 6px 0 12px; font: 400 16px/1 var(--pixel); color: var(--fraco); }
+  @media (max-width: 1180px) { .bandeja span { display: none; } .proximo { max-width: 200px; } .proximo small { display: none; } .abertas { max-width: calc(50vw - 260px); } }
+
+  .folha { position: fixed; left: 8px; bottom: calc(var(--barra) + 11px + env(safe-area-inset-bottom)); z-index: 8900; width: 250px; max-width: calc(100vw - 16px); max-height: calc(100dvh - var(--barra) - 24px); overflow: auto; background: var(--painel); box-shadow: -3px 0 var(--verde), 3px 0 var(--verde), 0 -3px var(--verde), 0 3px var(--verde), 9px -3px 0 3px rgb(0 0 0 / .4); animation: sobe .16s steps(4); } @keyframes sobe { from { translate: 0 24px; opacity: 0; } }
+  .folha-topo { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: var(--fundo); font: 400 16px/1.3 var(--pixel); } .folha-topo img { width: 60px; height: auto; }
+  .folha ul { list-style: none; padding: 6px; } .folha li a { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 10px; color: var(--papel); font: 700 14px/1 var(--texto); text-decoration: none; } .folha li a:hover, .folha li a:focus-visible { background: var(--verde); color: var(--tinta); } .folha .redes { display: grid; grid-template-columns: 1fr 1fr; border-top: 3px solid var(--linha); } .folha .redes a { font-weight: 400; }
+  #painelParede { left: auto; right: 8px; width: 350px; } #painelParede header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 4px 0 14px; background: var(--verde); color: var(--tinta); } #painelParede h2 { font: 700 16px/1 var(--pixel); }
+  .chave { display: flex; align-items: center; gap: 12px; padding: 12px 14px 4px; cursor: pointer; } .chave input { position: absolute; opacity: 0; } .chave span { width: 52px; height: 28px; background: var(--alto); border: 3px solid var(--linha); position: relative; } .chave span::after { content: ''; position: absolute; left: 2px; top: 2px; width: 18px; height: 18px; background: var(--fraco); } .chave input:checked + span { border-color: var(--verde); } .chave input:checked + span::after { left: 26px; background: var(--verde); } .chave input:focus-visible + span { outline: 3px solid var(--amarelo); outline-offset: 3px; }
+  .paredes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 10px 14px 16px; } .paredes button { display: grid; gap: 5px; font-size: 12px; line-height: 1.2; } .paredes img, .paredes canvas, .paredes i { width: 100%; height: 62px; object-fit: fill; border: 3px solid var(--linha); background: var(--tinta); } .paredes i { display: grid; place-items: center; font: 700 32px/1 var(--pixel); color: var(--verde); } .paredes .do-palco img { object-fit: cover; object-position: 50% 70%; } .paredes button:hover img, .paredes button:hover canvas, .paredes button:hover i { border-color: var(--mata); } .paredes :is(img, canvas) { image-rendering: auto; } .paredes [aria-pressed='true'] :is(img, canvas) { border-color: var(--verde); }
+
+  .desenho { position: fixed; inset: 0; overflow: hidden; z-index: 9600; } .desenho canvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; cursor: crosshair; touch-action: none; }
+  .tintas { position: absolute; left: 50%; bottom: calc(var(--barra) + 12px + env(safe-area-inset-bottom)); translate: -50%; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px; width: max-content; max-width: calc(100vw - 24px); padding: 6px; background: var(--painel); box-shadow: 0 0 0 2px var(--verde); } .tintas [data-cor] { width: 24px; height: 24px; background: var(--c); border: 2px solid #39443a; } .tintas [aria-pressed='true'] { outline: 2px solid var(--papel); outline-offset: 0; } .tintas .bt { min-height: 28px; padding: 2px 9px 4px; font-size: 12px; } @media (pointer: coarse) { .tintas .bt { min-height: 36px; } }
+  .solte { position: fixed; inset: 0; z-index: 9700; display: grid; place-items: center; background: rgb(11 13 11 / .84); border: 9px dashed var(--verde); pointer-events: none; }
+
+  @media (max-width: 719px), (max-height: 519px) {
+    .barra { gap: 4px; justify-content: space-between; } .abertas { display: none; } .bandeja { gap: 0; margin-left: 0; } .bandeja button { flex: 0 1 46px; min-width: 40px; height: 46px; padding: 0; } .inicio { padding: 0 8px 3px; } .inicio span, .bandeja time { display: none; } .proximo { position: static; translate: none; flex: 0 1 auto; min-width: 0; height: 46px; padding: 0 6px; margin-inline: auto; } .inicio { height: 44px; } .folha li a { min-height: 44px; }
+    .tintas [data-cor] { width: calc((100vw - 84px) / 9); max-width: 30px; height: 32px; }
+    .folha, #painelParede { left: 8px; right: 8px; width: auto; max-width: 440px; }
+  }
+  @media (max-height: 519px) and (orientation: landscape) { .folha-topo { display: none; } #menu { max-width: 520px; right: auto; width: 520px; } #menu ul:not(.redes) { display: grid; grid-template-columns: 1fr 1fr; } #menu .redes { grid-template-columns: repeat(4, 1fr); } }
+</style>

@@ -1,0 +1,23 @@
+---
+// Agenda: um ingresso por show. A lista já vem pronta da montagem e scripts/agenda.ts confere a planilha de novo ao abrir o site.
+import { proximos, falta, MESES, type Show } from '../../lib/agenda';
+import { LINKS } from '../../data/site';
+interface Props { shows: Show[] }
+const lista = proximos(Astro.props.shows);
+---
+<h3 class="titulo">PRÓXIMOS <b>SHOWS</b></h3>
+<ol class="ingressos" id="ingressos" data-shows={JSON.stringify(Astro.props.shows)}>
+  {lista.map((s, i) => <li class:list={{ primeiro: !i }}><time datetime={`${s.data.getFullYear()}-${String(s.mes).padStart(2, '0')}-${String(s.dia).padStart(2, '0')}`}><b>{String(s.dia).padStart(2, '0')}</b>{MESES[s.mes - 1]}</time><p><strong>{s.local || s.cidade}</strong><span>{s.local ? s.cidade : ''}</span></p><em>{falta(s.faltam)}</em></li>)}
+</ol>
+<p class="miudo" id="semShows" hidden={lista.length > 0}>Nenhum show marcado agora. Fique ligado!</p>
+<p>Siga a gente no Instagram para não perder nenhum show!</p>
+<div class="acoes"><a class="bt" href={LINKS.instagram} target="_blank" rel="noopener">SEGUIR NO INSTAGRAM</a></div>
+
+<style is:global>
+  .ingressos { list-style: none; padding: 0; display: grid; gap: 5px; }
+  .ingressos li { position: relative; display: grid; grid-template-columns: 50px 1fr auto; align-items: center; background: var(--alto); border-left: 4px solid var(--mata); }
+  .ingressos time { display: grid; justify-items: center; padding: 5px 0; font: 700 12px/1 var(--texto); color: var(--fraco); border-right: 2px dashed var(--linha); } .ingressos time b { font: 700 21px/1 var(--titulo); color: var(--papel); }
+  .ingressos p { min-width: 0; padding: 4px 10px; display: grid; } .ingressos strong { font: 700 17px/1.1 var(--titulo); } .ingressos p span { font-size: 12px; line-height: 1.3; color: var(--fraco); } .ingressos em { padding-right: 10px; font: 500 12px/1.1 var(--texto); color: var(--lima); white-space: nowrap; }
+  .ingressos .primeiro { background: var(--fundo); border-left-color: var(--verde); } .ingressos .primeiro time b { color: var(--lima); }
+  @container (max-width: 270px) { .ingressos li { grid-template-columns: 62px 1fr; } .ingressos em { grid-column: 2; padding: 0 12px 8px; } .ingressos time { grid-row: 1 / 3; align-self: stretch; align-content: center; } .ingressos p { padding-bottom: 3px; } }
+</style>

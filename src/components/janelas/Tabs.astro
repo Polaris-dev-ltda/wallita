@@ -1,0 +1,19 @@
+---
+import { arq, TABS } from '../../data/site';
+---
+<h3 class="titulo">TABS <b>OFICIAIS</b></h3>
+<ul class="pacotes">
+  {TABS.map((t) => (
+    <li class={t.cor}>
+      <img src={arq(t.imagem)} width="640" height="538" alt={`Caixa com as tabs da ${t.nome}`} loading="lazy" />
+      <strong>{t.nome}</strong><p>{t.texto}</p>
+      <a class:list={['bt', 'cheio', { amarelo: t.cor === 'amarelo' }]} href={t.link} target="_blank" rel="noopener" aria-label={`Quero as tabs da ${t.nome}`}>QUERO AS TABS</a>
+    </li>
+  ))}
+</ul>
+
+<style is:global>
+  .pacotes { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .pacotes li { display: grid; gap: 6px; padding: 12px; align-content: start; grid-template-rows: auto auto 1fr auto; background: radial-gradient(circle at 50% 30%, #24401a, var(--alto) 62%); } .pacotes > .amarelo { background: radial-gradient(circle at 50% 30%, #57440f, var(--alto) 62%); }
+  .pacotes img { width: min(100%, 210px); height: auto; margin: 0 auto; } .pacotes strong { font: 700 21px/1 var(--titulo); } .pacotes p { margin-bottom: 8px; }
+  @container (max-width: 480px) { .pacotes { grid-template-columns: 1fr; } .pacotes img { width: 180px; } }
+</style>

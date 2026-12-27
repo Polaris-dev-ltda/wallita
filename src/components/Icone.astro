@@ -1,0 +1,19 @@
+---
+// Ícone 3D da área de trabalho. É uma folha de 24 quadros já fotografada (tools/icones): gira sem gastar 3D.
+import { LUGARES, type Icone } from '../data/site';
+interface Props { icone: Icone; linha: number }
+const { icone, linha } = Astro.props;
+const lugar = LUGARES[icone.id].split('|').map((p, i) => { const [x, y] = p.split(' '); return `--x${i}:${+x / 100};--y${i}:${+y / 100}`; }).join(';');
+---
+<a class="icone" href={'#' + icone.hash} data-abre={icone.id} style={`--linha:${linha};${lugar}`} aria-haspopup="dialog"><i aria-hidden="true"></i><span>{icone.nome}</span></a>
+
+<style is:global>
+  .icone { display: flex; flex-direction: column; align-items: center; gap: 4px; position: absolute; width: var(--caixa); min-height: 44px; padding: 4px 0 5px; --x: var(--x0); --y: var(--y0); left: calc(var(--x) * (100% - var(--caixa))); top: calc(var(--y) * (100% - var(--ic) - 34px - var(--duas, 0px))); color: var(--papel); text-decoration: none; touch-action: manipulation; user-select: none; -webkit-user-drag: none; }
+  .icone i, .figura { display: block; width: var(--ic); height: var(--ic); background: var(--folha) 0 calc(var(--linha) * var(--ic) * -1) / calc(var(--ic) * 24) auto no-repeat; image-rendering: pixelated; transition: transform .12s steps(3); }
+  .icone span { padding: 1px 6px 2px; font: 700 var(--letra)/1.2 var(--texto); text-align: center; white-space: nowrap; text-shadow: 0 1px 2px rgb(0 0 0 / .9), 0 0 6px rgb(0 0 0 / .7); }
+  .icone:hover i, .icone:focus-visible i { transform: translateY(-4px); } .icone:hover span, .icone:focus-visible span { background: var(--verde); color: var(--tinta); text-shadow: none; } .icone:active i { transform: translateY(2px); }
+  .icone:focus-visible { outline-offset: -2px; }
+  .com-palco .icone { --x: var(--x1); --y: var(--y1); } @media (orientation: portrait) { .icone { --x: var(--x2); --y: var(--y2); } .com-palco .icone { --x: var(--x3); --y: var(--y3); } }
+  .icone.gira i { animation: gira-icone .96s steps(24) 1; }
+  @keyframes gira-icone { to { background-position-x: calc(var(--ic) * -24); } }
+</style>
