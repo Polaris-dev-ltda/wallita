@@ -56,10 +56,11 @@ export const ICONES: Icone[] = [
   { id: 'lixeira', nome: 'Lixeira', titulo: 'Lixeira', grupo: 'bagunca', hash: 'lixeira', larg: 320, alt: 0 },
 ];
 
+/** nome e tipo são o título que está no YouTube, sem o "wallita" da frente. */
 export const VIDEOS = [
-  { yt: '4PoEB4fZyz8', nome: 'MAKE YOU BLUSH', tipo: 'Clipe oficial', capa: 'img/clipe-myb.webp' },
-  { yt: 'MRw31qOzXG0', nome: 'atma Null', tipo: 'Lyric video', capa: 'img/clipe-atma.webp' },
-  { yt: '-Vi6gWsFviA', nome: 'atma Null', tipo: 'Ao vivo', capa: 'img/clipe-vivo.webp' },
+  { yt: '4PoEB4fZyz8', nome: 'MAKE YOU BLUSH', tipo: 'Official Music Video', capa: 'img/clipe-myb.webp' },
+  { yt: 'MRw31qOzXG0', nome: 'atma Null', tipo: 'Live in Toledo, PR', capa: 'img/clipe-atma.webp' },
+  { yt: '-Vi6gWsFviA', nome: 'BANDA independente + TOUR em São Paulo = BIZONHO', tipo: 'Vlog da turnê', capa: 'img/clipe-vivo.webp' },
 ];
 
 /** Shorts que a pasta Stuff sorteia: o código no fim de youtube.com/shorts/... O 'como soar' é o vídeo da pasta public/videos. */
