@@ -23,8 +23,8 @@
     skin: ['#7d4034', '#b56a4e', '#dd9871', '#f3bf96', '#ffdfbd'],
     suit: ['#0c0d11', '#15161c', '#20222b', '#2e313c', '#434757'],     // the "black" jumpsuit is a cool charcoal: black would vanish on a dark backdrop
     shoe: ['#0c0d10', '#181a20', '#282b34'], sole: ['#8e918b', '#cfd2c8', '#f4f1e4'], sock: ['#050506', '#0c0d10', '#15171c'],
-    brown: ['#25130c', '#3f2213', '#5e351c', '#7f4b27', '#a36a3a'],    // Augusto
-    gold: ['#4d2d12', '#7a4d1f', '#a8752f', '#cf9d47', '#ecc56f'],     // Davi
+    brown: ['#170c08', '#2a170e', '#422617', '#5b3621', '#784c2e'],    // Augusto
+    gold: ['#38200d', '#5a3817', '#7f5624', '#a37736', '#c69a52'],     // Davi
     curl: ['#130a07', '#24130c', '#3a2014', '#52301d', '#6d4429'],     // Raphael
     beard: ['#1e0f0a', '#341b10', '#4f2c18', '#6a3d21'],
     steel: ['#2a322d', '#4a564e', '#748278', '#a3b0a5', '#d2dcd2', '#f6faf3'],
